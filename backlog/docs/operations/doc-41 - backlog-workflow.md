@@ -3,7 +3,7 @@ id: doc-41
 title: backlog-workflow
 type: guide
 created_date: '2026-09-29 14:45'
-updated_date: '2026-11-29 13:57'
+updated_date: '2026-11-29 15:20'
 ---
 # Backlog.md 작업·문서 관리 절차
 
@@ -102,7 +102,7 @@ task notes에는 실행일·branch/HEAD·대상 환경·명령·실제 결과·�
 
 개선된 운영 방법은 검증 후 해당 backlog/docs/operations/ doc를 갱신한다. 지속 규칙 변경이 필요하면 AGENTS.md도 좁게 바꾸되 작업 상태를 복제하지 않는다. instruction 편집, 메모리 업데이트 요청, downstream 메모리 정리는 서로 다르며 사용자 요청 없는 전역 메모리 변경은 하지 않는다.
 
-기존 안전·개인정보·합성 데이터·GitHub CLI 인증·Pencil SSOT·44px/두 viewport·PWA NetworkOnly·migration-first·배포/복구 규칙은 AGENTS.md 그대로 유지된다.
+기존 안전·개인정보·합성 데이터·GitHub CLI 인증·설계 기준·44px/두 viewport·PWA NetworkOnly·migration-first·배포/복구 규칙은 AGENTS.md 그대로 유지된다.
 
 ## 설정과 공식 근거
 
