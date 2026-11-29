@@ -3,7 +3,7 @@ id: doc-41
 title: backlog-workflow
 type: guide
 created_date: '2026-09-29 14:45'
-updated_date: '2026-10-02 06:50'
+updated_date: '2026-11-29 13:57'
 ---
 # Backlog.md 작업·문서 관리 절차
 
@@ -11,7 +11,7 @@ updated_date: '2026-10-02 06:50'
 
 ## 읽기 순서와 로컬 명령
 
-현재 요청과 목표 단위 승인 → 저장소 AGENTS.md → 이 절차 → CLI overview 및 해당 생성/실행/완료 guide → 기존 task 검색·조회 → 연결 doc/decision/Draft → 현재 branch/HEAD/diff/worktree/package.json·필요한 환경을 확인한다. 관련 없는 전체 조사·운영 smoke를 다시 시작하지 않는다.
+단순 상태·근거 조회는 현재 checkout에서 관련 task를 검색하고 연결 문서를 읽는다. task를 생성·실행·완료할 때는 요청과 [AGENTS.md](../../../AGENTS.md)의 승인 범위를 확인한 뒤 `instructions overview`와 해당 생성·실행·완료 가이드를 읽는다. 기존 task, 연결 doc·decision·Draft, branch·HEAD·diff·worktree와 필요한 실행 환경을 대조한다.
 
 명령은 저장소 루트에서 프로젝트에 고정한 CLI로 실행한다. 전역 설치와 MCP 등록은 필요하지 않다. `npm run backlog -- ...`는 npm이 로컬 binary를 사용하며, JSON 파싱에는 npm의 banner가 없는 `./node_modules/.bin/backlog`를 사용한다.
 
@@ -24,6 +24,8 @@ npm run backlog -- instructions task-finalization
 npm run backlog -- search R-10 --plain
 npm run backlog -- task view TASK-10 --plain
 npm run backlog -- task list --exclude-status Done --plain
+npm run backlog -- task list --status "To Do" --ready --plain
+npm run backlog -- doctor
 npm run backlog -- draft list --plain
 npm run backlog -- doc list --plain
 npm run backlog -- decision list --plain
@@ -33,11 +35,11 @@ npm run backlog -- board
 
 ## 작성과 갱신
 
-- task: 제목에 원래 R ID를 보존하고 상태·P0/P1/P2·완료 기준·dependency·문서/결정 references를 기록한다. 현재 작업의 실행 계획은 `--plan`, 진행·검증·미검증·보류·차단·다음 행동은 `--notes`/`--append-notes`, 완료한 범위와 증거는 `--final-summary`에 남긴다. 담당이 불명확하면 비워 둔다. 원문 내용 전체를 거대한 task 본문으로 붙이지 않는다.
+- task: 제목에 원래 R ID를 보존하고 상태·P0/P1/P2·완료 기준·dependency·문서/결정 references를 기록한다. 현재 작업의 실행 계획은 `--plan`, 진행·검증·미검증·보류·차단·다음 행동은 `--notes`/`--append-notes`, 완료한 범위와 증거는 `--final-summary`에 남긴다. 담당이 불명확하면 비워 둔다. 설명에는 작업 범위와 배경을, notes에는 다음에 확인할 대상·필요한 증거·재개 조건을 적는다. 원문 내용 전체를 거대한 task 본문으로 붙이지 않는다.
 - doc: 기능 계약·상세 설계·검증/배포 근거·관찰 프로토콜·감사/release 이력을 유지한다. 날짜·commit·환경·PR·CI·배포 ID·명령/결과·증거 링크와 검증 한계를 기록한다. 문서의 과거 상태표는 날짜가 있는 불변 스냅샷이며 현재 상태를 수동 복제하지 않는다.
 - decision: 확정 선택은 `accepted`, 제안·미결정은 `proposed`로 구분하고 실제 결정 날짜·근거·비교 대안·이유·제약을 남긴다. 구현/발송/운영 승인은 결정 채택과 별개다. 원문에 대안이 없으면 미기록이라고 쓰며 새 대안을 과거 사실로 만들지 않는다.
 - 운영 문서: backlog/docs/operations/의 native doc를 반복 실행·검증·복구 절차로 사용한다. 방법을 개선하고 효과를 검증했다면 해당 doc의 현재 절차와 명령을 갱신하고 날짜·대상·근거를 남긴다. 일회성 결과는 작업 notes와 evidence doc에 기록한다. 예전 위치에는 본문·체크리스트를 다시 작성하지 않는다.
-- Draft: 미승인 사용성 후보 3개를 backlog/drafts/에 유지한다. 등록은 구현 승인이나 R 번호 예약이 아니다. R-14 실제 관찰 뒤 필요한 후보만 별도 승인으로 승격하며 그 시점의 다음 R 번호를 부여한다.
+- Draft: 미승인 사용성 후보는 backlog/drafts/에 둔다. 등록은 구현 승인이나 R 번호 예약이 아니다. R-14 실제 관찰 뒤 필요한 후보만 별도 승인으로 승격하며 그 시점의 다음 R 번호를 부여한다.
 
 지원 명령을 우선한다. `task create/edit`, `draft create/edit`, `doc create/update`, `decision create`의 정확한 옵션은 `--help`로 확인한다. 1.53.0은 decision 본문/메타데이터 update 명령이 없다. decision create로 ID·frontmatter를 만든 뒤 본문만 일반 파일 편집으로 작성하며 ID·원래 날짜·상태를 보존하고 diff/재조회한다. 상태·우선순위 list와 onStatusChange도 config set을 지원하지 않아 프로젝트 config.yml의 해당 키만 편집한다. task/doc 메타데이터는 직접 편집하지 않는다.
 
@@ -65,7 +67,7 @@ npm run backlog -- task create '미승인 후보' --draft -a '' --ac '승격 판
 | Draft | 미승인 후보. 현재 승인된 작업 목록과 분리 |
 | 미검증 / 확인 필요 | 상태와 별개로 항목별 근거가 없음/오래됨/상충함을 notes에 명시 |
 
-P0는 보안·데이터 보호·예약 운영 연속성/중단 위험, P1은 운영 효율·사용성·통계·일관성, P2는 확장·자동화·관리 편의다. config priorities는 [P0, P1, P2] 순서이며 CLI frontmatter/JSON은 p0/p1/p2 소문자로 정규화한다. 의미·상대 순서는 보존한다. 우선순위·담당·의존관계와 CLI `isReady`는 실행 승인·보류 해제가 아니다. 마지막 configured status Done만 native terminal이다.
+P0는 보안·데이터 보호·예약 운영 연속성/중단 위험, P1은 운영 효율·사용성·통계·일관성, P2는 확장·자동화·관리 편의다. config priorities는 [P0, P1, P2] 순서이며 CLI frontmatter/JSON은 p0/p1/p2 소문자로 정규화한다. 의미·상대 순서는 보존한다. 우선순위·담당·의존관계와 CLI `isReady`는 실행 승인·보류 해제가 아니다. 마지막 configured status Done만 native terminal이다. `--ready`는 CLI의 의존관계 조건을 적용한다. 고정 버전에서 `--ready --exclude-status Done`의 결과에 On Hold 작업도 표시된다. 시작 후보를 찾을 때 상태 필터를 함께 쓰고, 실행 전에 task의 승인 범위와 재개 조건을 확인한다.
 
 작업 등록·계획·기록은 승인을 발명하지 않는다. 사용자가 대상·환경·변경·영향을 특정해 승인한 목표의 통상적인 준비·구현·검증·보고는 단계별 재승인 없이 끝까지 수행한다. 공식 workflow의 review checkpoint나 'Follow-up Work' 문구를 이미 승인된 이관/등록 목표의 재승인 의무로 확대하지 않는다. 새 고영향 결정·데이터/권한/비용/게시/배포 범위 확대·파괴적 삭제와 명시적 보류만 기존 AGENTS.md에 따라 별도로 판단한다. 등록한 후속 작업을 자동 실행하지 않는다.
 
@@ -96,7 +98,7 @@ npm run backlog -- config list
 
 ## 검증·배포 결과 기록
 
-task notes에는 실행일·branch/HEAD·대상 환경·명령·실제 결과·증거 링크·미검증·보류·차단·다음 행동을 기록하고, 상세 표/로그 해석/배포 결과는 연결 doc에 남긴다. 문서만 바뀌면 다시 읽기·diff·링크·명령·git diff --check, 설정/의존성 변경은 npm run build, 앱 로직 변경은 해당 필수 npm test, UI·PWA·DB는 AGENTS.md의 전용 검증을 적용한다. 이미 통과한 검사를 새 변경/실패/미해결 위험 없이 넓히거나 반복하지 않는다.
+task notes에는 실행일·branch/HEAD·대상 환경·명령·실제 결과·증거 링크·미검증·보류·차단·다음 행동을 기록하고, 상세 표/로그 해석/배포 결과는 연결 doc에 남긴다. 문서만 바뀌면 다시 읽기·diff·링크·명령·`git diff --check`를 확인한다. task·doc 구조를 바꾼 경우 `backlog doctor`로 ID·의존관계도 확인한다. 빌드·테스트와 UI·PWA·DB 검증 기준은 AGENTS.md §6을 따른다. 이미 통과한 검사를 새 변경/실패/미해결 위험 없이 넓히거나 반복하지 않는다.
 
 개선된 운영 방법은 검증 후 해당 backlog/docs/operations/ doc를 갱신한다. 지속 규칙 변경이 필요하면 AGENTS.md도 좁게 바꾸되 작업 상태를 복제하지 않는다. instruction 편집, 메모리 업데이트 요청, downstream 메모리 정리는 서로 다르며 사용자 요청 없는 전역 메모리 변경은 하지 않는다.
 

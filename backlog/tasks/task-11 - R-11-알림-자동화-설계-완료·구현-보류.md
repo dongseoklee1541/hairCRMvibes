@@ -4,7 +4,7 @@ title: R-11 알림 자동화 설계 완료·구현 보류
 status: On Hold
 assignee: []
 created_date: '2026-09-29 14:45'
-updated_date: '2026-09-29 14:53'
+updated_date: '2026-11-29 13:58'
 labels:
   - R-11
   - formal-feature
@@ -94,4 +94,6 @@ Dry-run 전용 foundation에 대해서는 다음이 결정됐습니다.
 현재는 구현을 보류합니다. 재개 시에는 별도 Implementation Plan 승인 후 dry-run 전용 foundation만 먼저 진행하며, 위 live gate가 모두 닫히기 전에는 live migration 확장, dependency, Cron, worker, 실제 발송을 시작하지 않습니다.
 
 설계 완료(Design Ready)·구현 보류(On Hold). 선행 구현 완료가 재개 승인으로 바뀌지 않는다. provider·법적·비용·동의·SLA·retention live gate는 문서와 proposed 결정에 보존한다.
+
+2026-11-29 KST 다음 행동. 명시적 재개 요청을 받으면 연결된 R-11 설계와 dry-run 게이트를 최신 코드에 대조한다. 대상 환경·금지된 발송 부작용·승인된 foundation 범위가 기록된 뒤 구현에 착수한다.
 <!-- SECTION:NOTES:END -->
