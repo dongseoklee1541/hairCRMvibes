@@ -3,7 +3,7 @@ id: doc-32
 title: browser-validation-workflow
 type: guide
 created_date: '2026-09-29 14:45'
-updated_date: '2026-11-29 13:57'
+updated_date: '2026-11-29 14:00'
 tags:
   - migrated
   - operations
@@ -25,6 +25,12 @@ tags:
 ## 현재 운영 결과 기록 규칙 — 2026-09-29
 
 이 절차의 실행 계획·승인 범위·상태·진행/검증·다음 행동은 해당 native task에 기록합니다. 날짜·commit·환경·명령·결과·증거와 미검증/보류/차단은 task notes와 연결한 evidence/release doc에 남깁니다. 실제 적용 상태는 task를 조회하고 연결 doc는 당시 근거로 읽습니다. 운영 방법 개선은 효과를 검증한 뒤 이 doc의 절차를 갱신합니다. 원문에 남은 future-todo/roadmap 동기화 문구는 2026-09-29 종료된 역사적 규칙이며 실행하지 않습니다.
+
+## 현재 브라우저 실행 경로
+
+일반 탐색·재현·화면 검증은 Ego Lite의 백그라운드 작업 공간을 기본으로 사용합니다. 실행 전에 `ego-browser skill`로 현재 명령과 TaskSpace 사용법을 확인하고, 저장소와 호스트의 실행 권한 및 세션 범위를 따릅니다. 테스트 결과와 필요한 증거를 확인한 뒤 작업 공간을 종료합니다.
+
+합성 데이터로 정해진 단계를 반복하는 회귀는 저장소의 Chrome/Playwright 스크립트를 사용합니다. 브라우저별 차이를 확인해야 할 때 교차 검증합니다. 실기기·설치형 PWA·실제 계정 검증은 각 task의 승인과 재개 조건을 따릅니다. 아래 이관 원문은 당시 기록이며 도구 선택은 이 절차를 적용합니다.
 
 <!-- migrated-source:start -->
 # 브라우저 검증 작업 방식
@@ -102,13 +108,19 @@ Ego와 Chrome을 매번 모두 실행하지 않습니다. 도구 자체 문제�
 
 <!-- migrated-source:end -->
 
-## 예약 횟수권 딥링크 자동 확인
+## 사람 점검 전 자동 E2E (2026-11-29)
+
+스크립트가 있는 UI 회귀는 격리한 로컬 앱과 합성 데이터로 실행하고, 사용자 관찰 전에 관련 결과를 확인한다. 예약 등록 화면의 횟수권 조회 오류·복구와 달력 Escape 회귀는 아래 Chrome 스크립트가 390×844와 360×800에서 확인한다. 직원 초대 재시도는 `npm run test:race`의 Jest 검사로 확인한다. 실행마다 새 출력 경로를 만들고 commit, 테스트 환경, 모의 처리한 API, 화면 크기별 통과·실패·미실행 단계를 기록한다.
+
+자동 검사에서 실패하면 동일 시나리오의 요청과 화면을 대조하고, 재현 조건과 실패 단계를 정리한 뒤 사람 점검으로 넘긴다. 사람 점검은 R-14에서 사용자가 도움 없이 과제를 마치는지, 저장을 확신하는지 등 관찰이 필요한 항목에 집중한다. 실제 계정·메일·DB까지 포함하는 통합 검증과 보류 중인 실기기 과제는 해당 task의 환경·승인 조건을 따른다.
+
+### 예약 횟수권 딥링크 자동 확인
 
 저장소 루트에서 `npm ci`로 앱 의존성을 설치하고 시스템에 Google Chrome을 준비한다. Git checkout과 Node가 필요하다. Playwright가 별도 위치에 설치되어 있으면 `HAIRCRM_PLAYWRIGHT_MODULE`에 모듈 진입점의 절대 경로를 지정한다. 별도 설치가 필요한 경우 아래처럼 임시 디렉터리를 사용한다.
 
 ```bash
 haircrm_playwright_dir=$(mktemp -d)
-npm install --prefix "$haircrm_playwright_dir" --no-save --package-lock=false playwright
+npm install --prefix "$haircrm_playwright_dir" --no-save --package-lock=false 'playwright@1.66.0-alpha-2026-11-18'
 export HAIRCRM_PLAYWRIGHT_MODULE="$haircrm_playwright_dir/node_modules/playwright/index.mjs"
 node scripts/verify-appointment-pass-browser.mjs --production --pass-only
 ```

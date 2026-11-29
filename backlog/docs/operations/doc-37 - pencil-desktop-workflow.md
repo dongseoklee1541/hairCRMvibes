@@ -3,7 +3,7 @@ id: doc-37
 title: pencil-desktop-workflow
 type: guide
 created_date: '2026-09-29 14:45'
-updated_date: '2026-09-29 15:04'
+updated_date: '2026-11-29 14:00'
 tags:
   - migrated
   - operations
@@ -25,6 +25,12 @@ tags:
 ## 현재 운영 결과 기록 규칙 — 2026-09-29
 
 이 절차의 실행 계획·승인 범위·상태·진행/검증·다음 행동은 해당 native task에 기록합니다. 날짜·commit·환경·명령·결과·증거와 미검증/보류/차단은 task notes와 연결한 evidence/release doc에 남깁니다. 실제 적용 상태는 task를 조회하고 연결 doc는 당시 근거로 읽습니다. 운영 방법 개선은 효과를 검증한 뒤 이 doc의 절차를 갱신합니다. 원문에 남은 future-todo/roadmap 동기화 문구는 2026-09-29 종료된 역사적 규칙이며 실행하지 않습니다.
+
+## 사용자 포커스와 저장 확인
+
+Desktop MCP는 이미 열린 Pen에 연결할 수 있고 사용자의 포커스에 영향 없이 작업할 수 있을 때 사용한다. Pen을 자동으로 열거나 전면에 띄우지 않는다. 네이티브 메뉴나 전면 전환이 필요해지면 해당 절차를 멈춘다.
+
+편집 결과는 현재 활성 문서의 절대 경로와 디스크 저장을 각각 확인한다. 웹판을 탐색할 때는 Ego Lite 백그라운드 작업 공간을 사용하고, 웹판의 브라우저 내 자동 저장과 저장소 `.pen` 파일의 디스크 저장을 각각 확인한다.
 
 <!-- migrated-source:start -->
 # Pencil / Pen Desktop 작업 절차
