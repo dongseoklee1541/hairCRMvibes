@@ -3,7 +3,7 @@ id: doc-32
 title: browser-validation-workflow
 type: guide
 created_date: '2026-09-29 14:45'
-updated_date: '2026-09-29 15:04'
+updated_date: '2026-11-29 13:57'
 tags:
   - migrated
   - operations
@@ -101,3 +101,20 @@ Ego와 Chrome을 매번 모두 실행하지 않습니다. 도구 자체 문제�
 문서만 변경한 작업은 diff·경로·명령을 검증하며, UI 스크린샷과 실기기 검증은 N/A입니다. 애플리케이션 코드·설정·의존성 변경에는 AGENTS.md §6.1의 빌드 및 관련 테스트 규칙이 계속 적용됩니다.
 
 <!-- migrated-source:end -->
+
+## 예약 횟수권 딥링크 자동 확인
+
+저장소 루트에서 `npm ci`로 앱 의존성을 설치하고 시스템에 Google Chrome을 준비한다. Git checkout과 Node가 필요하다. Playwright가 별도 위치에 설치되어 있으면 `HAIRCRM_PLAYWRIGHT_MODULE`에 모듈 진입점의 절대 경로를 지정한다. 별도 설치가 필요한 경우 아래처럼 임시 디렉터리를 사용한다.
+
+```bash
+haircrm_playwright_dir=$(mktemp -d)
+npm install --prefix "$haircrm_playwright_dir" --no-save --package-lock=false playwright
+export HAIRCRM_PLAYWRIGHT_MODULE="$haircrm_playwright_dir/node_modules/playwright/index.mjs"
+node scripts/verify-appointment-pass-browser.mjs --production --pass-only
+```
+
+`--pass-only`는 횟수권만 실행하며 달력 검사 미실행을 `calendarEscapeRestoredFocus: null`로 기록한다. 달력 Escape 수정이 적용된 소스에서 `node scripts/verify-appointment-pass-browser.mjs --production`을 실행하면 기존과 같이 달력과 횟수권을 모두 검사한다. `--production`을 생략하면 개발 서버로 실행한다. production build의 `next/font` 단계에는 Google Fonts 연결이 필요하다.
+
+스크립트는 Git이 추적하는 앱 파일의 현재 작업트리 내용을 임시 프로젝트에 복사한다. 재현 기록에 기준 HEAD와 관련 미커밋 변경의 포함 여부를 적는다. `--production`은 격리한 `npm run build`와 `next start`를 실행한다. 터미널의 `Evidence:` 경로에서 `build.log`(production), `next.log`, 통과 시 `results.json`, 상태별 PNG를 확인한다. 이 임시 경로의 보존이 필요하면 합성·비식별 증거를 승인된 산출물 경로에 복사한다. 생산 모드는 서비스 워커가 페이지를 제어하는 상태에서 실제 루프백 HTTP 모의 API를 사용한다. 원래 `/appointments/new?customerId=…` 주소의 합성 고객과 기본 시술을 확인하고, 두 화면 크기에서 동일 조회 RPC의 500 → 200 및 저장 비활성 → 활성 전환을 검사한다. 실제 저장 요청은 보내지 않는다.
+
+달력을 포함하는 실행은 딥링크로 이동하기 전에 예약 날짜 버튼을 키보드로 열고, 버튼에 포커스가 있을 때와 달력의 다음 달 버튼으로 이동한 뒤에 각각 Escape를 누른다. 두 번 모두 달력이 닫히고 예약 날짜 버튼으로 포커스가 돌아오는지 확인하며, 표시된 예약 날짜가 유지되는지 확인한다. 이 검사를 통과한 뒤 횟수권 복구를 검증한다.
