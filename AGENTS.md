@@ -44,7 +44,7 @@ Backlog.md의 `backlog/`를 작업·설계·검증·운영 기록의 기준으�
 - 변경 전 `git status`, branch/HEAD와 관련 worktree를 확인합니다. 사용자·다른 작업의 변경과 미추적/ignored 산출물을 덮어쓰기·stash·stage·revert·정리하지 않습니다.
 - 같은 checkout을 다른 세션이 수정 중이면 겹치지 않는 읽기 작업을 하거나 승인 범위의 별도 worktree/branch에서 구현합니다. 업무별 branch를 합칠 때는 계획에 이유를 기록합니다.
 - 병렬 작업이 승인된 경우 파일 소유권·서버 포트·출력 경로를 분리합니다. 다른 작업의 서버를 종료하거나 같은 `.next`에 동시에 쓰지 않습니다.
-- Pencil Desktop의 활성 문서는 공유됩니다. worktree가 달라도 동시 편집하지 않습니다.
+- 설계 파일의 절대 경로와 편집 담당을 확인합니다. 같은 설계 파일을 OpenPencil과 다른 세션에서 동시에 편집하지 않습니다.
 
 ### 2.5 GitHub 게시 도구와 재인증
 
@@ -73,14 +73,14 @@ Backlog.md의 `backlog/`를 작업·설계·검증·운영 기록의 기준으�
 
 ## 5) 디자인과 Mobile UX
 
-- 화면·흐름·배치·정보 위계·상호작용을 바꾸는 material UI 변경은 코드보다 먼저 `pencil-hairshopcrm.pen` SSOT를 갱신합니다.
-- typo 또는 bug 수준 micro-fix만 설계 의도가 유지되는 이유를 계획에 명시해 `.pen` 갱신을 생략할 수 있습니다.
-- Pencil node·layout과 디스크 저장을 확인합니다. MCP나 저장이 막히면 원인을 기록하고, 사용자가 구체적인 SSOT 예외를 승인하기 전에는 material UI 작업을 완료 처리하지 않습니다.
+- 화면·흐름·배치·정보 위계·상호작용을 바꾸는 material UI 변경은 코드보다 먼저 OpenPencil의 정식 설계 파일 `hairshopcrm.fig`를 갱신합니다.
+- typo 또는 bug 수준 micro-fix는 설계 의도가 유지되는 이유를 계획에 명시해 `.fig` 갱신을 생략할 수 있습니다.
+- 변경된 노드·레이아웃과 저장 후 재열기를 확인합니다. 편집이나 저장이 막히면 원인을 기록하고, 사용자가 구체적인 설계 기준 예외를 승인하기 전에는 material UI 작업을 완료 처리하지 않습니다.
 - mobile-first, 터치 영역 최소 44×44px, 명확한 label/error/focus/disabled 상태를 유지합니다. 주요 행동은 가능한 thumb-zone에 두고 fixed-bottom CTA의 safe-area·스크롤 콘텐츠·키보드 가림을 확인합니다.
 
-### 5.1 Pencil Desktop
+### 5.1 OpenPencil 작업과 복구
 
-현재 이용 범위에서 연결·편집·저장이 가능하고 사용자 작업의 포커스에 영향이 없을 때 Desktop MCP를 사용합니다. Pen을 자동으로 열거나 전면에 띄우지 않습니다. 활성 `.pen` 경로·단독 편집·저장 검증은 [Pencil 작업 절차](backlog/docs/operations/doc-37%20-%20pencil-desktop-workflow.md)를 따릅니다. 유료 전환이나 설계 기준 변경은 승인 범위를 확인합니다.
+설계 작업은 `hairshopcrm.fig`의 절대 경로를 지정합니다. 단독 편집, Outfit·한글 대체 글꼴, 저장 검증과 복구는 [OpenPencil 작업 절차](backlog/docs/operations/doc-37%20-%20pencil-desktop-workflow.md)를 따릅니다. Pen.dev와 원본 `pencil-hairshopcrm.pen`은 복구용으로 보존합니다. Pen 앱을 자동으로 열거나 전면에 띄우지 않습니다. 유료 전환이나 설계 기준 변경은 승인 범위를 확인합니다.
 
 ## 6) 필수 검증
 
@@ -121,7 +121,7 @@ build 성공이나 offline 화면만으로 완료 처리하지 않습니다. con
 
 ## 8) UI 변경 증거
 
-모든 UI 변경은 전후 스크린샷을 남기고 화면/route, 설계 근거(`.pen` 갱신 또는 승인된 예외), viewport, 파일 경로, 합성·비식별 설정을 보고합니다. 권장 이름은 `YYYYMMDD_feature_route_before.png`와 `YYYYMMDD_feature_route_after.png`입니다. 문서·비 UI 변경은 스크린샷 N/A입니다.
+모든 UI 변경은 전후 스크린샷을 남기고 화면/route, 설계 근거(`hairshopcrm.fig` 갱신 또는 승인된 예외), viewport, 파일 경로, 합성·비식별 설정을 보고합니다. 권장 이름은 `YYYYMMDD_feature_route_before.png`와 `YYYYMMDD_feature_route_after.png`입니다. 문서·비 UI 변경은 스크린샷 N/A입니다.
 
 ## 9) 결과 보고
 
