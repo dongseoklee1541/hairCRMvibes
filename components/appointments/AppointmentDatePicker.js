@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Calendar, ChevronLeft, ChevronRight } from 'lucide-react';
 import styles from './AppointmentDatePicker.module.css';
 import {
@@ -25,6 +25,22 @@ export default function AppointmentDatePicker({
   const cursorInitial = parseDateKey(value);
   const [open, setOpen] = useState(false);
   const [cursor, setCursor] = useState(cursorInitial);
+  const triggerRef = useRef(null);
+
+  useEffect(() => {
+    if (!open) return;
+
+    const handleKeyDown = (event) => {
+      if (event.key !== 'Escape') return;
+
+      event.preventDefault();
+      setOpen(false);
+      triggerRef.current?.focus();
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [open]);
 
   const weeks = useMemo(() => {
     const daysInMonth = getDaysInKstMonth(cursor.year, cursor.monthIndex);
@@ -54,6 +70,7 @@ export default function AppointmentDatePicker({
   return (
     <>
       <button
+        ref={triggerRef}
         id={id}
         type="button"
         className={styles.trigger}
