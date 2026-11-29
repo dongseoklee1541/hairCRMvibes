@@ -3,7 +3,7 @@ id: doc-5
 title: R-04-kst-date-time-consistency
 type: specification
 created_date: '2026-09-29 14:44'
-updated_date: '2026-09-29 14:45'
+updated_date: '2026-11-29 15:53'
 tags:
   - migrated
   - dated-source
@@ -51,7 +51,7 @@ tags:
 - `rg -n "new Date\\(|toISOString\\(|getFullYear|getMonth|getDate|getDay" app components lib`
   - 앱/컴포넌트의 직접 날짜 생성 제거 확인
   - 남은 `new Date()`는 `lib/dateTime.js` 내부로 집중
-- `PATH="/Users/idongseog/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:$PATH" npm run build` 통과
+- `PATH="$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:$PATH" npm run build` 통과
 - KST 정적 검색:
   - app/components는 `formatDateKey`, `getTodayKst`, `getWeekdayFromDateKey`, `getMonthMatrix` 등 공통 유틸 경유 확인
   - `toISOString()` date key 생성은 app/components에서 사용하지 않음 확인

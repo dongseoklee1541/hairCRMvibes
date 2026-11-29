@@ -3,7 +3,7 @@ id: doc-14
 title: R-12-csv-export-backup
 type: specification
 created_date: '2026-09-29 14:44'
-updated_date: '2026-09-29 14:45'
+updated_date: '2026-11-29 15:53'
 tags:
   - migrated
   - dated-source
@@ -106,11 +106,11 @@ tags:
 - 실제 Production owner CSV는 생성하지 않았습니다. owner/staff 데이터 경계와 CSV 본문 계약은 완전히 분리된 Preview synthetic 통합 검증을 완료 근거로 사용합니다.
 
 ## 스크린샷
-- before 390×844: `/Users/idongseog/.codex/visualizations/2026/07/13/019f59d5-495d-7680-8dec-3af3a123585c/r12/20260713_settings_r12_before_390x844.png`
-- before 360×800: `/Users/idongseog/.codex/visualizations/2026/07/13/019f59d5-495d-7680-8dec-3af3a123585c/r12/20260713_settings_r12_before_360x800.png`
-- final policy unchecked 390×844: `/Users/idongseog/.codex/visualizations/2026/07/13/019f59d5-495d-7680-8dec-3af3a123585c/r12-final/20260713_settings_r12_policy_after_390x844.png`
-- final policy checked 390×844: `/Users/idongseog/.codex/visualizations/2026/07/13/019f59d5-495d-7680-8dec-3af3a123585c/r12-final/20260713_settings_r12_policy_checked_390x844.png`
-- final policy checked 360×800: `/Users/idongseog/.codex/visualizations/2026/07/13/019f59d5-495d-7680-8dec-3af3a123585c/r12-final/20260713_settings_r12_policy_checked_360x800.png`
+- before 390×844: `$HOME/.codex/visualizations/2026/07/13/019f59d5-495d-7680-8dec-3af3a123585c/r12/20260713_settings_r12_before_390x844.png`
+- before 360×800: `$HOME/.codex/visualizations/2026/07/13/019f59d5-495d-7680-8dec-3af3a123585c/r12/20260713_settings_r12_before_360x800.png`
+- final policy unchecked 390×844: `$HOME/.codex/visualizations/2026/07/13/019f59d5-495d-7680-8dec-3af3a123585c/r12-final/20260713_settings_r12_policy_after_390x844.png`
+- final policy checked 390×844: `$HOME/.codex/visualizations/2026/07/13/019f59d5-495d-7680-8dec-3af3a123585c/r12-final/20260713_settings_r12_policy_checked_390x844.png`
+- final policy checked 360×800: `$HOME/.codex/visualizations/2026/07/13/019f59d5-495d-7680-8dec-3af3a123585c/r12-final/20260713_settings_r12_policy_checked_360x800.png`
 - 모든 화면은 synthetic 데이터만 사용하며 실제 고객 개인정보가 없습니다.
 
 ## Rollback

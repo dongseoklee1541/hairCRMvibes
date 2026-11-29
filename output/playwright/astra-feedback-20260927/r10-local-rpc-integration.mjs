@@ -2,7 +2,7 @@ import {execFileSync} from 'node:child_process';
 import {readFileSync} from 'node:fs';
 import {randomUUID,createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
-import {inviteStaffMember,StaffManagementError} from '/Users/idongseog/workspace/hairCRMvibes/lib/server/staffManagementCore.mjs';
+import {inviteStaffMember,StaffManagementError} from '../../../lib/server/staffManagementCore.mjs';
 const dir=readFileSync('/private/tmp/haircrm-rls-acl-current-path','utf8').trim();
 const sql=q=>execFileSync('/opt/homebrew/opt/postgresql@17/bin/psql',['-X','-qAt','-v','ON_ERROR_STOP=1','-h',dir+'/socket','-p','55439','-U','postgres','-d','haircrm_feedback_test','-c',q],{encoding:'utf8'}).trim();
 const literal=v=>v==null?'NULL':"'"+String(v).replaceAll("'","''")+"'";

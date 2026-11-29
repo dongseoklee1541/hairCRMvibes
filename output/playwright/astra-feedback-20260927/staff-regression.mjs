@@ -1,8 +1,11 @@
-import {chromium} from '/Users/idongseog/.npm/_npx/31e32ef8478fbf80/node_modules/playwright/index.mjs';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import { dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const { chromium } = await import(process.env.HAIRCRM_PLAYWRIGHT_MODULE || 'playwright');
 const phase=process.argv[2]||'before';
-const out='/Users/idongseog/workspace/hairCRMvibes/output/playwright/astra-feedback-20260927';
+const out = dirname(fileURLToPath(import.meta.url));
 const origin='http://127.0.0.1:3157';
 const id='11111111-1111-4111-8111-111111111111',customer='22222222-2222-4222-8222-222222222222',service='33333333-3333-4333-8333-333333333333';
 const today=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
@@ -13,7 +16,7 @@ const session={access_token:token,refresh_token:'synthetic-only',token_type:'bea
 const browser=await chromium.launch({channel:'chrome',headless:true});
 
 const tempRoot=(await fs.readFile('/private/tmp/haircrm-feedback-ui-path','utf8')).trim();
-const root='/Users/idongseog/workspace/hairCRMvibes';
+const root = fileURLToPath(new URL('../../../', import.meta.url));
 const cp=await import('node:child_process');
 const css='components/settings/RoleManagementPanel.module.css';
 const originalCSS=cp.execFileSync('git',['show','HEAD:'+css],{cwd:root,encoding:'utf8'});

@@ -3,7 +3,7 @@ id: doc-2
 title: R-01-rls-policy
 type: specification
 created_date: '2026-09-29 14:44'
-updated_date: '2026-09-29 14:45'
+updated_date: '2026-11-29 15:53'
 tags:
   - migrated
   - dated-source
@@ -54,7 +54,7 @@ tags:
 - `schema.sql`
 
 ## 검증
-- `PATH="/Users/idongseog/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:$PATH" npm run build` 통과
+- `PATH="$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:$PATH" npm run build` 통과
 - Supabase MCP 프로젝트 조회: `burtyhairCRM` 프로젝트가 `ACTIVE_HEALTHY` 상태임을 확인
 - live migration 적용 확인:
   - `20260707155922` / `r01_rls_policy_20260706010000`

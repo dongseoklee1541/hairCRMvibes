@@ -3,7 +3,7 @@ id: doc-45
 title: backlog-publication-20260930
 type: other
 created_date: '2026-09-29 15:21'
-updated_date: '2026-09-29 15:41'
+updated_date: '2026-11-29 15:53'
 tags:
   - publication
   - release
@@ -36,7 +36,9 @@ tags:
 
 ## 게시 전 로그 형식 교정
 
-공백 검사의 terminal carriage return/끝 공백 지적만 교정했다. [읽기용 build.log](../../../output/backlog-migration-20260929/build.log)는 결과·명령·본문을 유지해 정규화했고 [원시 로그 gzip](../../../output/backlog-migration-20260929/build.raw.log.gz)은 원래 바이트를 그대로 보존한다. 원시 SHA-256: `f10448c346af030c01e3868bffa2e488e8bd2eaebd6275c7a912989e88395dee`. 기존 사용자 증거/복구 파일은 변경하지 않았다.
+공백 검사의 terminal carriage return/끝 공백 지적만 교정했다. 당시 [읽기용 build.log](../../../output/backlog-migration-20260929/build.log)는 결과·명령·본문을 유지해 정규화했고 [원시 로그 gzip](../../../output/backlog-migration-20260929/build.raw.log.gz)은 원래 바이트를 보존했다. 당시 gzip의 SHA-256은 `f10448c346af030c01e3868bffa2e488e8bd2eaebd6275c7a912989e88395dee`이다. 기존 사용자 증거/복구 파일은 변경하지 않았다.
+
+2026-11-30 KST, 공개 추적 파일에서 사용자 홈 경로를 정리하면서 위 두 로그에 `$HOME` 표기를 적용했다. 로그의 검사 결과와 나머지 본문을 보존했다. 현재 공개용 gzip의 SHA-256은 `5b3e4d223d242ae0c8312969564cb899f47ff117c184540d646ed85354dd5266`이다.
 
 ## PR #46 저장소 반영·Production 배포 결과
 
