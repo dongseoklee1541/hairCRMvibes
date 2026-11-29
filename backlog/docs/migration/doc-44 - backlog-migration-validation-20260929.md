@@ -3,7 +3,7 @@ id: doc-44
 title: backlog-migration-validation-20260929
 type: other
 created_date: '2026-09-29 14:45'
-updated_date: '2026-09-29 15:06'
+updated_date: '2026-11-29 15:53'
 ---
 # Backlog 전면 이관 검증 — 2026-09-30 00:04:24 KST
 
@@ -28,7 +28,7 @@ updated_date: '2026-09-29 15:06'
 
 ## build 환경과 재사용 범위
 
-검증 worktree: `/Users/idongseog/.codex/worktrees/backlog-migration-checks/hairCRMvibes`. 기존 checkout의 Node/검증 프로세스와 .next/output을 보존하기 위해 관리 worktree 도구로 격리했다. build 입력 116개(앱·공통 코드·정적/SQL·Pencil 및 package/lock/config)를 루트와 hash 대조해 차이 0개를 확인했다. 루트의 기존 node_modules는 읽기 링크로 재사용했고 worktree .env/계정 파일은 복사하지 않았다.
+검증 worktree: `$HOME/.codex/worktrees/backlog-migration-checks/hairCRMvibes`. 기존 checkout의 Node/검증 프로세스와 .next/output을 보존하기 위해 관리 worktree 도구로 격리했다. build 입력 116개(앱·공통 코드·정적/SQL·Pencil 및 package/lock/config)를 루트와 hash 대조해 차이 0개를 확인했다. 루트의 기존 node_modules는 읽기 링크로 재사용했고 worktree .env/계정 파일은 복사하지 않았다.
 
 ```bash
 NEXT_PUBLIC_SUPABASE_URL=http://127.0.0.1:54329 NEXT_PUBLIC_SUPABASE_ANON_KEY=backlog-migration-synthetic-key npm run build

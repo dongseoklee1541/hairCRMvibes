@@ -3,7 +3,7 @@ id: doc-20
 title: R-16-customer-session-pass
 type: specification
 created_date: '2026-09-29 14:45'
-updated_date: '2026-09-29 14:45'
+updated_date: '2026-11-29 15:53'
 tags:
   - migrated
   - dated-source
@@ -27,8 +27,8 @@ tags:
 ## 상태
 - Done (Production 배포·DB 적용·로그인 조회 검증 완료)
 - 운영 release 기준: `main@668cd099f397ea9cedcd86d8b216014554bf04aa` (PR #37, 검토 head `edff562`)
-- 당시 Git 전달 worktree: `/Users/idongseog/workspace/hairCRMvibes-r16-delivery-20260907`, `codex/r16-delivery-20260907`
-- 보존된 복구 사본: `/Users/idongseog/workspace/hairCRMvibes/output/recovery/r16-20260906/app` (Git worktree가 아닌 별도 파일 사본)
+- 당시 Git 전달 worktree: `$HOME/workspace/hairCRMvibes-r16-delivery-20260907`, `codex/r16-delivery-20260907`
+- 보존된 복구 사본: `$HOME/workspace/hairCRMvibes/output/recovery/r16-20260906/app` (Git worktree가 아닌 별도 파일 사본)
 - 과거 작업: `/private/tmp/hairCRMvibes-r16-customer-session-pass`, `codex/r16-customer-session-pass` — 구현 파일 및 `.git` 연결 파일 유실 확인
 - 우선순위: P1
 - 선행조건: R-02 예약 상태 전이, R-07 고객 lifecycle/병합, R-08 서비스 마스터, R-15 실제 시술금액 의미 확정
@@ -327,7 +327,7 @@ tags:
 - Auto-assign Custom Production Domains를 사용자 승인으로 배포 중에만 비활성화했고, 승격 후 Enabled로 복원·새로고침 확인했습니다.
 - 로그인된 운영 세션에서 예약 화면, 고객 목록 7건, 고객 상세 횟수권 빈 상태가 스키마/권한 오류 없이 조회됐습니다. 고객·예약·횟수권 등록/수정/상태 변경은 수행하지 않았습니다. 해당 세션의 역할별 쓰기 권한을 UI만으로 검증했다고 주장하지 않습니다.
 - 개인정보가 포함된 운영 화면은 캡처하지 않았습니다. 기존 두 viewport 합성 before/after 및 Preview 검증 증거를 유지합니다. 이번 release는 코드·캐시 전략을 추가 변경하지 않았으므로 전체 PWA/실기기 검사는 반복하지 않았습니다.
-- 로컬 증거: `/Users/idongseog/workspace/hairCRMvibes/output/recovery/r16-20260906/production-20260911/`의 적용 SQL, preflight, DB 결과, 배포/설정 복원, 로그인 조회 결과. 비밀번호·토큰·고객 레코드는 저장하지 않았습니다.
+- 로컬 증거: `$HOME/workspace/hairCRMvibes/output/recovery/r16-20260906/production-20260911/`의 적용 SQL, preflight, DB 결과, 배포/설정 복원, 로그인 조회 결과. 비밀번호·토큰·고객 레코드는 저장하지 않았습니다.
 - 후속: 실기기 IME/설치/standalone/SW update, Production 실제 횟수권 쓰기와 staff 별도 로그인 검증. R-14·R-10 상태는 이 release로 변경하지 않습니다.
 
 ## Non-Goals

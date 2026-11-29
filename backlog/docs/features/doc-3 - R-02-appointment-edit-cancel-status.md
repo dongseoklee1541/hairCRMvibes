@@ -3,7 +3,7 @@ id: doc-3
 title: R-02-appointment-edit-cancel-status
 type: specification
 created_date: '2026-09-29 14:44'
-updated_date: '2026-09-29 14:45'
+updated_date: '2026-11-29 15:53'
 tags:
   - migrated
   - dated-source
@@ -52,7 +52,7 @@ tags:
 - 모바일 액션 영역은 최소 44px 터치 타깃으로 구현
 
 ## 검증
-- `PATH="/Users/idongseog/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:$PATH" npm run build` 통과
+- `PATH="$HOME/.cache/codex-runtimes/codex-primary-runtime/dependencies/node/bin:$PATH" npm run build` 통과
 - 기본 Homebrew `node`는 ICU dylib mismatch로 실패하므로 bundled Node로 검증
 - Supabase live RPC smoke:
   - owner/staff 계정 sign-in과 profile role 확인

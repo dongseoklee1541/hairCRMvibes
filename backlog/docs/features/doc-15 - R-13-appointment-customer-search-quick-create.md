@@ -3,7 +3,7 @@ id: doc-15
 title: R-13-appointment-customer-search-quick-create
 type: specification
 created_date: '2026-09-29 14:44'
-updated_date: '2026-09-29 14:45'
+updated_date: '2026-11-29 15:53'
 tags:
   - migrated
   - dated-source
@@ -80,7 +80,7 @@ tags:
 - Preview/Production에는 고객·예약을 생성하지 않았고 실제 고객 개인정보를 조회·출력하지 않았습니다.
 
 ## 스크린샷
-- before: `/Users/idongseog/workspace/hairCRMvibes-r08-service-master/output/playwright/r08-service-master/browser/20260712_r08_appointments_new_390x844_after.png` (R-13 직전 R-08 예약 등록 화면)
+- before: `$HOME/workspace/hairCRMvibes-r08-service-master/output/playwright/r08-service-master/browser/20260712_r08_appointments_new_390x844_after.png` (R-13 직전 R-08 예약 등록 화면)
 - after 390×844: `output/playwright/r13-appointment-customer-quick-create/20260712_r13_appointments_new_390x844_after.png`
 - after 360×800: `output/playwright/r13-appointment-customer-quick-create/20260712_r13_appointments_new_360x800_after.png`
 - sheet 360×800: `output/playwright/r13-appointment-customer-quick-create/20260712_r13_quick_create_sheet_360x800_after.png`

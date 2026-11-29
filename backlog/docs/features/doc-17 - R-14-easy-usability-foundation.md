@@ -3,7 +3,7 @@ id: doc-17
 title: R-14-easy-usability-foundation
 type: specification
 created_date: '2026-09-29 14:45'
-updated_date: '2026-09-29 14:45'
+updated_date: '2026-11-29 15:53'
 tags:
   - migrated
   - dated-source
@@ -158,7 +158,7 @@ tags:
 
 ### 실행 범위
 - 기준: `origin/main@ec8bff1873a11f618087620156a8e463f39f9fb4`
-- 브랜치/작업트리: `codex/r14-easy-usability-foundation` / `/Users/idongseog/workspace/hairCRMvibes-r14-easy-usability`
+- 브랜치/작업트리: `codex/r14-easy-usability-foundation` / `$HOME/workspace/hairCRMvibes-r14-easy-usability`
 - 구현: 공통 가독성·포커스·탭바, 홈, 예약 목록·상태, 새 예약 폼, 고객 상세를 정비했습니다.
 - 유지: Supabase 조회·저장 payload, RLS/Auth 역할, migration/schema, KST 날짜, PWA runtime cache 전략은 변경하지 않았습니다.
 - Git/배포: 구현 commit과 로컬 검증 이후 Production release 결과는 아래 `Production release record`에 동기화합니다.

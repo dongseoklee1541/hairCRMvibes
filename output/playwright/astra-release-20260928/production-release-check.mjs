@@ -1,8 +1,11 @@
-import {chromium} from '/Users/idongseog/.npm/_npx/31e32ef8478fbf80/node_modules/playwright/index.mjs';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import { dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const { chromium } = await import(process.env.HAIRCRM_PLAYWRIGHT_MODULE || 'playwright');
 const base='https://hair-cr-mvibes.vercel.app';
-const out='/Users/idongseog/workspace/hairCRMvibes/output/playwright/astra-release-20260928';
+const out = dirname(fileURLToPath(import.meta.url));
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const evidence={at:new Date().toISOString(),base,checks:[]};
 try{

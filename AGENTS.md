@@ -65,6 +65,7 @@ Backlog.md의 `backlog/`를 작업·설계·검증·운영 기록의 기준으�
 
 - 브라우저 필수 변수는 `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`입니다. secret/service-role 키를 브라우저에 전달하지 않습니다.
 - 실제 비밀·토큰·고객 연락처·메모·예약 이력·직원 역할 등 민감 운영정보를 코드·로그·fixture·스크린샷·메모리에 기록하지 않습니다. 검증에는 합성·비식별 데이터를 사용합니다.
+- 공개 게시 전 게시 대상 diff와 로그·압축 산출물·매니페스트·스크린샷·설계 메타데이터에서 로컬 계정과 절대 홈 경로, 자격증명, 실제 연락처와 공유 정보를 확인합니다. 기록에는 `$HOME` 또는 저장소 상대 경로를 쓰고, 실행 스크립트는 상대 경로나 필요한 환경변수로 경로를 받습니다. 검사 결과에는 민감 값 대신 파일 경로와 유형을 기록합니다.
 - DB는 `supabase/migrations/`의 migration-first로 변경하고 `schema.sql`을 동기화합니다. RLS/policy/role/RPC grant 변경은 owner/staff 접근 행렬, 노출 위험, 검증 query, 데이터 보존과 rollback을 기록합니다.
 - 정책·grant·미인증 접근 확대는 명시적 승인 없이 수행하지 않습니다. UI 숨김만으로 권한을 보호하지 않습니다.
 - salon-local 날짜는 `lib/dateTime.js`의 KST helper와 `YYYY-MM-DD` date key를 사용합니다. UTC 의도가 명시되지 않은 `toISOString().split('T')[0]`을 도입하지 않습니다.
